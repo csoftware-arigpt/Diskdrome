@@ -63,6 +63,9 @@ jobs:
             **Verified on stock firmware 2.73** — all app versions are verified
             to work on stock 2.73 and install through `app.json`.
 
+            ## Screenshot
+            <img src="https://raw.githubusercontent.com/csoftware-arigpt/Diskdrome/main/screenshots/diskdrome.jpg" width="360" alt="Diskdrome on FiiO Snowsky Disc (stock firmware 2.73)">
+
             ## Install
             1. Download `Diskdrome-${{ steps.ver.outputs.version }}-installer.zip` below.
             2. Unpack it to the root of the TF/SD card. You should get `apps/diskdrome/` (with `app.json` inside).

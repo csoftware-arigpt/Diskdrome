@@ -9,6 +9,12 @@ Diskdrome lets you browse your Navidrome / Subsonic server from the Disc and dow
 - Community / updates: **[fiiomods.t.me](https://t.me/fiiomods)**
 - Downloads: **[Releases](../../releases)** (installer ZIP attached to each release)
 
+## Screenshot
+
+<p align="center">
+  <img src="screenshots/diskdrome.jpg" width="360" alt="Diskdrome home screen on FiiO Snowsky Disc (stock firmware 2.73)">
+</p>
+
 ## Features
 
 - Browse **Albums**, **Artists**, **Playlists**, **Starred** and **Search** on a Navidrome / Subsonic server.
