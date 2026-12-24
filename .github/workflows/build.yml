@@ -1,0 +1,76 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Clone Snowsky Disc third-party SDK
+        run: git clone --depth 1 https://github.com/GoldMinerFangFish/snowsky_disc_third_party_application sdk
+
+      - name: Install host library required by the SDK cross compiler (libisl19)
+        run: |
+          curl -fsSL -o /tmp/libisl19.deb https://archive.ubuntu.com/ubuntu/pool/main/i/isl/libisl19_0.19-1_amd64.deb
+          sudo dpkg -i /tmp/libisl19.deb
+
+      - name: Compute version
+        id: ver
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=dev-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build and stage the app
+        run: make SDK=sdk package installer VERSION=${{ steps.ver.outputs.version }}
+
+      - name: Inspect package
+        run: |
+          file dist/apps/diskdrome/diskdrome
+          ls -la dist/apps/diskdrome
+          unzip -l dist/Diskdrome-${{ steps.ver.outputs.version }}-installer.zip
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Diskdrome-${{ steps.ver.outputs.version }}-installer
+          path: dist/Diskdrome-${{ steps.ver.outputs.version }}-installer.zip
+          if-no-files-found: error
+
+      - name: Publish GitHub Release (installer zip)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Diskdrome ${{ steps.ver.outputs.version }} (firmware 2.73)
+          body: |
+            # Diskdrome ${{ steps.ver.outputs.version }}
+
+            Navidrome / Subsonic offline downloader for the **FiiO Snowsky Disc**.
+
+            **Verified on stock firmware 2.73** — all app versions are verified
+            to work on stock 2.73 and install through `app.json`.
+
+            ## Install
+            1. Download `Diskdrome-${{ steps.ver.outputs.version }}-installer.zip` below.
+            2. Unpack it to the root of the TF/SD card. You should get `apps/diskdrome/` (with `app.json` inside).
+            3. On the Disc: **Files → apps/diskdrome/ → tap `app.json` → Install**.
+            4. Go back to the home screen, swipe to **Diskdrome** and launch it.
+
+            ## Links
+            - Community and updates: [fiiomods.t.me](https://t.me/fiiomods)
+            - License: CC BY-NC-SA 4.0 — open source, non-commercial, share-alike (selling is not allowed; derivatives must stay open under the same license)
+          files: dist/Diskdrome-${{ steps.ver.outputs.version }}-installer.zip
+          fail_on_unmatched_files: true

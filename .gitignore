@@ -1,0 +1,6 @@
+build/
+dist/
+sdk/
+*.o
+*.d
+.DS_Store
