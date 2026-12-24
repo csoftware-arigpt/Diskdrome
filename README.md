@@ -94,7 +94,7 @@ Third-party components (DejaVu fonts, stb headers, Snowsky Disc SDK runtime libr
 
 ## Keywords
 
-FiiO Snowsky Disc, Snowsky Disc, Navidrome, Subsonic, offline downloader, music downloader, SD card library, stock firmware 2.73, third-party app, installer ZIP, MIPS32.
+FiiO Snowsky Disc, Snowsky Disc, Snowsky, FiiO, Navidrome, Subsonic, offline downloader, music downloader, SD card library, stock firmware 2.73, third-party app, installer ZIP, MIPS32.
 
 ## Links
 
